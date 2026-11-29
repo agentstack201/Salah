@@ -9,6 +9,9 @@ import { TopBar } from "@/components/TopBar";
 import { WordReveal } from "@/components/WordReveal";
 import { Marquee } from "@/components/Marquee";
 import { GlobeSection } from "@/components/globe/GlobeSection";
+import { HeroVideo } from "@/components/HeroVideo";
+import { ScrollZoom } from "@/components/ScrollZoom";
+import Image from "next/image";
 import {
   IconArrow, IconBuilding, IconChart, IconCheck, IconEye, IconLink, IconLock,
   IconMap, IconShield, IconSpark, IconStudent, IconTarget, IconUniversity, IconUsers,
@@ -34,9 +37,9 @@ export default function Home() {
       <main>
         {/* ================= HERO: فيديو سينمائي بكامل الشاشة ================= */}
         <section className="relative isolate flex min-h-[100svh] items-end overflow-hidden bg-ink-950 pb-16 pt-32 text-white sm:items-center sm:pb-24">
-          <div className="grid-bg absolute inset-0" />
-          <div className="orb -right-32 -top-20 h-[34rem] w-[34rem] bg-brand-500/35" />
-          <div className="orb -left-24 top-1/3 h-96 w-96 bg-gold-500/20" />
+          <HeroVideo />
+          <div className="absolute inset-0 bg-gradient-to-l from-ink-950/95 via-ink-950/65 to-ink-950/20" />
+          <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-ink-950/70 to-transparent" />
           <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-ink-950 to-transparent" />
           <div className="relative mx-auto w-full max-w-7xl px-5 lg:px-8">
             <div className="max-w-3xl">
@@ -84,6 +87,23 @@ export default function Home() {
               highlight={["الكفاءات", "الواعدة", "المملكة"]}
               text={`${site.nameAr} منصة واحدة تجمع الكفاءات الواعدة مع الجهات الرائدة، لتختصر المسافة بين قاعة الدراسة وبيئة العمل في كل مناطق المملكة.`}
             />
+            <div className="mt-16 grid auto-rows-[180px] grid-cols-2 gap-4 sm:auto-rows-[220px] lg:grid-cols-4">
+              {[
+                { src: "/media/photos/graduate-portrait.jpg", alt: "شاب سعودي بالزي الرسمي", tag: "خريجون جاهزون", cls: "row-span-2" },
+                { src: "/media/photos/student-typing.jpg", alt: "طالبة تعمل على حاسوبها", tag: "مهارات رقمية", cls: "row-span-2" },
+                { src: "/media/photos/student-wave.jpg", alt: "طالبة سعودية في مقابلة عن بُعد", tag: "مقابلات وتدريب عن بُعد", cls: "col-span-2 lg:col-span-2" },
+                { src: "/media/photos/meeting.jpg", alt: "اجتماع عمل في شركة سعودية", tag: "شراكات مع الشركات", cls: "col-span-2 lg:col-span-2" },
+              ].map((p, i) => (
+                <Reveal key={p.src} delay={i * 90} className={`${p.cls} h-full`}>
+                  <figure className="group relative h-full overflow-hidden rounded-[1.75rem] bg-ink-900">
+                    <Image src={p.src} alt={p.alt} fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover transition duration-[1.2s] ease-out group-hover:scale-110" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-ink-950/70 via-transparent to-transparent opacity-80 transition group-hover:opacity-100" />
+                    <figcaption className="absolute bottom-4 right-4 rounded-full bg-white/15 px-4 py-2 text-sm font-bold text-white backdrop-blur-md">{p.tag}</figcaption>
+                  </figure>
+                </Reveal>
+              ))}
+            </div>
+
             <div className="mt-20 grid grid-cols-2 border-t border-ink-900/10 lg:grid-cols-4">
               {stats.map((s, i) => (
                 <Reveal key={s.label} delay={i * 100}>
@@ -96,6 +116,16 @@ export default function Home() {
               ))}
             </div>
           </div>
+        </section>
+
+        {/* ================= صورة تتسع مع التمرير ================= */}
+        <section className="bg-[#f4f2ec]">
+          <ScrollZoom src="/media/photos/student-wave.jpg" alt="طالبة سعودية متحمسة أمام حاسوبها">
+            <div className="absolute inset-x-0 bottom-0 mx-auto max-w-7xl px-5 pb-12 text-white lg:px-8 lg:pb-16">
+              <p className="text-sm font-bold text-brand-300">وجوه المستقبل</p>
+              <p className="font-display mt-3 max-w-2xl text-3xl leading-snug sm:text-5xl">كل فرصة تدريب.. بداية قصة نجاح سعودية.</p>
+            </div>
+          </ScrollZoom>
         </section>
 
         {/* ================= VISION / MISSION / GOALS: بطاقات مكدّسة ================= */}
@@ -209,8 +239,9 @@ export default function Home() {
             </Reveal>
             <div className="mt-16 grid gap-6 lg:grid-cols-2">
               <Reveal>
-                <Link href="/register/student" className="group relative block h-full overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-brand-500 to-brand-700 p-10 text-white lg:p-14">
-                  <div className="orb -bottom-16 -left-16 h-64 w-64 bg-white/20 transition-transform duration-700 group-hover:scale-150" />
+                <Link href="/register/student" className="group relative block h-full overflow-hidden rounded-[2.5rem] bg-brand-700 p-10 text-white lg:p-14">
+                  <Image src="/media/photos/student-typing.jpg" alt="" fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover opacity-30 mix-blend-luminosity transition duration-[1.2s] group-hover:scale-110" />
+                  <div className="absolute inset-0 bg-gradient-to-l from-brand-600 via-brand-600/85 to-brand-700/40" />
                   <IconStudent className="relative h-14 w-14" />
                   <h3 className="font-display relative mt-8 text-3xl lg:text-4xl">أنت طالب أو خريج؟</h3>
                   <p className="relative mt-4 max-w-md text-lg leading-8 text-white/85">سجّل بياناتك في دقيقتين، ودع فرص التدريب المناسبة لتخصصك ومنطقتك تصل إليك.</p>
@@ -219,7 +250,8 @@ export default function Home() {
               </Reveal>
               <Reveal delay={120}>
                 <Link href="/register/company" className="group relative block h-full overflow-hidden rounded-[2.5rem] bg-ink-900 p-10 text-white lg:p-14">
-                  <div className="orb -bottom-16 -left-16 h-64 w-64 bg-gold-500/30 transition-transform duration-700 group-hover:scale-150" />
+                  <Image src="/media/photos/meeting.jpg" alt="" fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover opacity-35 transition duration-[1.2s] group-hover:scale-110" />
+                  <div className="absolute inset-0 bg-gradient-to-l from-ink-900 via-ink-900/85 to-ink-900/40" />
                   <IconBuilding className="relative h-14 w-14 text-gold-300" />
                   <h3 className="font-display relative mt-8 text-3xl lg:text-4xl">تمثّل شركة أو جهة؟</h3>
                   <p className="relative mt-4 max-w-md text-lg leading-8 text-white/75">انضم لشركائنا واطرح فرصك التدريبية لتصل إلى آلاف الطلاب المؤهلين في جميع أنحاء المملكة.</p>
