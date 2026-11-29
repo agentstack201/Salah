@@ -6,7 +6,6 @@ import { Counter } from "@/components/Counter";
 import { Preloader } from "@/components/Preloader";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { TopBar } from "@/components/TopBar";
-import { HeroVideo } from "@/components/HeroVideo";
 import { WordReveal } from "@/components/WordReveal";
 import { Marquee } from "@/components/Marquee";
 import { GlobeSection } from "@/components/globe/GlobeSection";
@@ -35,8 +34,9 @@ export default function Home() {
       <main>
         {/* ================= HERO: فيديو سينمائي بكامل الشاشة ================= */}
         <section className="relative isolate flex min-h-[100svh] items-end overflow-hidden bg-ink-950 pb-16 pt-32 text-white sm:items-center sm:pb-24">
-          <HeroVideo />
-          <div className="absolute inset-0 -z-0 bg-gradient-to-l from-ink-950/95 via-ink-950/60 to-ink-950/10" />
+          <div className="grid-bg absolute inset-0" />
+          <div className="orb -right-32 -top-20 h-[34rem] w-[34rem] bg-brand-500/35" />
+          <div className="orb -left-24 top-1/3 h-96 w-96 bg-gold-500/20" />
           <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-ink-950 to-transparent" />
           <div className="relative mx-auto w-full max-w-7xl px-5 lg:px-8">
             <div className="max-w-3xl">
