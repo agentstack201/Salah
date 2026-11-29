@@ -79,6 +79,7 @@ export const companySchema = z.object({
   majors_needed: z.string({ error: "هذا الحقل مطلوب" }).trim().max(500).optional(),
   training_mode: oneOf(trainingModes, "اختر نمط التدريب"),
   website: optionalUrl,
+  location: z.string({ error: "هذا الحقل مطلوب" }).trim().max(600).optional(),
   notes: z.string({ error: "هذا الحقل مطلوب" }).trim().max(2000).optional(),
   consent,
 });

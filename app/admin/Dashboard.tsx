@@ -30,7 +30,7 @@ const columns: Record<Kind, { key: string; label: string }[]> = {
     { key: "company_size", label: "الحجم" }, { key: "contact_name", label: "المسؤول" }, { key: "job_title", label: "المسمى" },
     { key: "email", label: "البريد" }, { key: "phone", label: "الجوال" }, { key: "region", label: "المنطقة" }, { key: "city", label: "المدينة" },
     { key: "seats", label: "عدد الفرص" }, { key: "training_mode", label: "النمط" }, { key: "majors_needed", label: "التخصصات" },
-    { key: "website", label: "الموقع" }, { key: "notes", label: "ملاحظات" }, { key: "status", label: "الحالة" }, { key: "created_at", label: "تاريخ التسجيل" },
+    { key: "website", label: "الموقع" }, { key: "latitude", label: "خط العرض" }, { key: "longitude", label: "خط الطول" }, { key: "notes", label: "ملاحظات" }, { key: "status", label: "الحالة" }, { key: "created_at", label: "تاريخ التسجيل" },
   ],
 };
 const tableCols: Record<Kind, string[]> = {

@@ -112,3 +112,9 @@ html.lenis, html.lenis body { height: auto; }
 .btn-shine { position: relative; overflow: hidden; }
 .btn-shine::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / .45) 50%, transparent 70%); transform: translateX(120%); transition: transform .8s ease; }
 .btn-shine:hover::after { transform: translateX(-120%); }
+
+/* ---- CesiumJS: حقوق مصادر الخريطة ---- */
+.tadreebna-credits { font-family: var(--font-sans) !important; font-size: 10px !important; opacity: .55; direction: ltr; }
+.tadreebna-credits a { color: inherit !important; }
+.cesium-widget-credits { padding: 4px 8px !important; }
+.cesium-viewer { font-family: var(--font-sans); }

@@ -6,10 +6,13 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "predev": "node scripts/copy-cesium.mjs",
+    "prebuild": "node scripts/copy-cesium.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.119.2",
+    "cesium": "^1.147.0",
     "lenis": "^1.3.29",
     "next": "^15.5.29",
     "react": "^19.3.1",

@@ -213,3 +213,9 @@ grant usage on schema public to service_role, authenticated;
 grant all on public.student_applications, public.company_applications,
              public.staff, public.organizations, public.audit_log to service_role;
 grant usage on all sequences in schema public to service_role;
+
+-- ---------- مواقع مراكز التدريب (اختيارية ومُدخلة من الجهة نفسها) ----------
+alter table public.company_applications
+  add column if not exists latitude  double precision check (latitude  between 16 and 33),
+  add column if not exists longitude double precision check (longitude between 34 and 56);
+create index if not exists company_apps_geo_idx on public.company_applications (status) where latitude is not null;

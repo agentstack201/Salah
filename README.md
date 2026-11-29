@@ -38,3 +38,14 @@ npm run dev
 
 ## الفيديو التعريفي
 `node video/render.js` يولّد `public/media/promo.mp4` (يحتاج ffmpeg و Playwright).
+
+## الخريطة ثلاثية الأبعاد (CesiumJS)
+- المكوّن: `components/map/SaudiCesiumMap.tsx`، والمحرك: `components/map/cesiumEngine.ts`.
+- ملفات Cesium الثابتة (Workers و Assets و Widgets و ThirdParty) تُنسخ تلقائياً إلى `public/cesium` قبل `dev` و`build` عبر `scripts/copy-cesium.mjs`، وقيمة `CESIUM_BASE_URL` هي `/cesium/`.
+- المكتبة تُحمَّل فقط عند وصول الزائر لقسم الخريطة (Lazy). تعمل الخريطة بنمط Request Render Mode، وتتوقف عن الرسم عند الخروج من الشاشة، وتُدمَّر عند مغادرة الصفحة.
+- **طبقات مجانية بدون مفاتيح:**
+  - NASA Blue Marble (مضمّنة في الموقع).
+  - Sentinel-2 cloudless من EOX (بترخيص CC BY 4.0).
+  - OpenStreetMap للشوارع وأسماء الأماكن.
+- **طبقات اختيارية:** تُفعّل بإضافة `NEXT_PUBLIC_CESIUM_ION_TOKEN` (للتضاريس ولصور Bing)، و`NEXT_PUBLIC_GOOGLE_MAPS_KEY` (لمباني Google ثلاثية الأبعاد). الخطوات مشروحة في `.env.example`.
+- **مراكز التدريب:** تُعرض فقط الجهات التي حالتها «مقبول» وأدخلت موقعها الفعلي بنفسها في نموذج التسجيل، سواء برابط خرائط Google أو بالإحداثيات. يتحقق الخادم أن الموقع داخل المملكة.

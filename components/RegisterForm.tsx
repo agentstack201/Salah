@@ -61,6 +61,7 @@ const companySections: Section[] = [
     { name: "seats", label: "عدد الفرص المتاحة", type: "number", required: true, placeholder: "مثال: 10" },
     { name: "training_mode", label: "نمط التدريب", type: "select", options: trainingModes, required: true },
     { name: "majors_needed", label: "التخصصات المطلوبة", full: true, placeholder: "مثال: علوم الحاسب، المحاسبة، التسويق" },
+    { name: "location", label: "موقع مركز التدريب على الخريطة (اختياري)", full: true, placeholder: "الصق رابط خرائط Google أو الإحداثيات مثل 24.7136, 46.6753", dir: "ltr" },
     { name: "notes", label: "تفاصيل إضافية", type: "textarea", full: true, placeholder: "طبيعة المهام، المزايا، مواعيد البدء..." },
   ]},
 ];
@@ -71,6 +72,18 @@ export function RegisterForm({ kind }: { kind: "student" | "company" }) {
   const [error, setError] = useState("");
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const accent = kind === "student" ? "bg-brand-500 hover:bg-brand-600" : "bg-ink-900 hover:bg-ink-800";
+
+  function pickMyLocation() {
+    if (!navigator.geolocation) return setError("المتصفح لا يدعم تحديد الموقع");
+    navigator.geolocation.getCurrentPosition(
+      (p) => {
+        const el = document.getElementById("location") as HTMLInputElement | null;
+        if (el) el.value = `${p.coords.latitude.toFixed(6)}, ${p.coords.longitude.toFixed(6)}`;
+      },
+      () => setError("لم نتمكن من تحديد موقعك — يمكنك لصق رابط خرائط Google بدلاً من ذلك"),
+      { enableHighAccuracy: true, timeout: 10000 },
+    );
+  }
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -144,6 +157,11 @@ export function RegisterForm({ kind }: { kind: "student" | "company" }) {
                     <textarea {...common} rows={4} maxLength={2000} />
                   ) : (
                     <input {...common} type={f.type ?? "text"} inputMode={f.type === "tel" || f.type === "number" ? "numeric" : undefined} />
+                  )}
+                  {f.name === "location" && (
+                    <button type="button" onClick={pickMyLocation} className="mt-2 inline-flex items-center gap-2 rounded-xl bg-mist px-4 py-2 text-sm font-bold text-ink-900 ring-1 ring-slate-200 hover:bg-white">
+                      📍 استخدم موقعي الحالي
+                    </button>
                   )}
                   {err && <p className="mt-1.5 text-sm text-rose-600">{err}</p>}
                 </div>

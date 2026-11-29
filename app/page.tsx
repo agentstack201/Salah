@@ -8,7 +8,7 @@ import { SmoothScroll } from "@/components/SmoothScroll";
 import { TopBar } from "@/components/TopBar";
 import { WordReveal } from "@/components/WordReveal";
 import { Marquee } from "@/components/Marquee";
-import { GlobeSection } from "@/components/globe/GlobeSection";
+import { SaudiCesiumMap } from "@/components/map/SaudiCesiumMap";
 import { HeroVideo } from "@/components/HeroVideo";
 import { ScrollZoom } from "@/components/ScrollZoom";
 import Image from "next/image";
@@ -16,7 +16,7 @@ import {
   IconArrow, IconBuilding, IconChart, IconCheck, IconEye, IconLink, IconLock,
   IconMap, IconShield, IconSpark, IconStudent, IconTarget, IconUniversity, IconUsers,
 } from "@/components/Icons";
-import { regions, site, stats } from "@/lib/site";
+import { site, stats } from "@/lib/site";
 
 const goals = [
   { Icon: IconLink, title: "ربط ذكي وفعّال", text: "مواءمة تخصصات الطلاب مع احتياجات الشركات الفعلية." },
@@ -189,14 +189,9 @@ export default function Home() {
                 <Reveal><p className="flex items-center gap-2 text-sm font-bold text-gold-400"><span className="h-2 w-2 rounded-full bg-gold-400" /> نطاق عملنا</p></Reveal>
                 <Reveal delay={100}><h2 className="font-display mt-4 text-4xl leading-tight sm:text-6xl">من تبوك إلى جازان..<br /><span className="text-gradient">فرصك في كل منطقة</span></h2></Reveal>
               </div>
-              <Reveal delay={200}><p className="max-w-md text-lg leading-9 text-white/60">نغطي المناطق الإدارية الثلاث عشرة. مرّر المؤشر على الخريطة لاستكشاف المناطق.</p></Reveal>
+              <Reveal delay={200}><p className="max-w-md text-lg leading-9 text-white/60">نغطي المناطق الإدارية الثلاث عشرة. حلّق فوق المملكة، واضغط على أي منطقة لتهبط إليها وتستكشف مدنها ومراكز التدريب فيها.</p></Reveal>
             </div>
-            <Reveal delay={150} className="mt-14"><GlobeSection /></Reveal>
-            <div className="mt-8 flex flex-wrap gap-2">
-              {regions.map((r) => (
-                <span key={r.name} className="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-white/80 transition hover:border-brand-400/60 hover:text-brand-200">{r.name}</span>
-              ))}
-            </div>
+            <div className="mt-14"><SaudiCesiumMap /></div>
           </div>
         </section>
 

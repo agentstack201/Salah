@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { companySchema, studentSchema } from "@/lib/forms";
 import { supabaseAdmin } from "@/lib/supabase-admin";
 import { notifyNewApplication } from "@/lib/notify";
+import { parseLocation } from "@/lib/geo";
 
 export const runtime = "nodejs";
 
@@ -43,8 +44,21 @@ export async function POST(req: Request, ctx: { params: Promise<{ kind: string }
     return NextResponse.json({ error: "تحقق من الحقول المطلوبة", fields }, { status: 422 });
   }
 
+  const row: Record<string, unknown> = { ...parsed.data };
+  if (kind === "company") {
+    const loc = row.location as string | undefined;
+    delete row.location;
+    if (loc) {
+      const geo = parseLocation(loc);
+      if (!geo) {
+        return NextResponse.json({ error: "تحقق من الحقول المطلوبة", fields: { location: "تعذّر قراءة الموقع — الصق رابط خرائط Google كاملاً أو إحداثيات داخل المملكة مثل 24.7136, 46.6753" } }, { status: 422 });
+      }
+      Object.assign(row, geo);
+    }
+  }
+
   const table = kind === "student" ? "student_applications" : "company_applications";
-  const { error } = await supabaseAdmin().from(table).insert(parsed.data as Record<string, unknown>);
+  const { error } = await supabaseAdmin().from(table).insert(row);
   if (error) {
     console.error(error);
     return NextResponse.json({ error: "تعذر حفظ الطلب، حاول مرة أخرى" }, { status: 500 });
