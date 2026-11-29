@@ -21,7 +21,7 @@ export function Nav() {
     return () => window.removeEventListener("scroll", on);
   }, []);
   return (
-    <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${scrolled || open ? "bg-ink-900/85 shadow-lg shadow-black/10 backdrop-blur-xl" : ""}`}>
+    <header className={`fixed inset-x-0 z-50 transition-all duration-500 ${scrolled || open ? "top-0 bg-ink-900/85 shadow-lg shadow-black/10 backdrop-blur-xl" : "top-0 md:top-9"}`}>
       <nav className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 lg:px-8">
         <Link href="/" aria-label="الرئيسية"><Logo light /></Link>
         <ul className="hidden items-center gap-8 text-sm text-white/75 lg:flex">

@@ -51,7 +51,8 @@ export function Footer() {
             </div>
           </div>
         </div>
-        <div className="mt-16 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 text-sm text-white/40 sm:flex-row">
+        <p aria-hidden className="pointer-events-none mt-16 select-none text-center text-[22vw] font-extrabold leading-none text-transparent [-webkit-text-stroke:1px_rgb(255_255_255/0.12)] lg:text-[16rem]">{site.nameAr}</p>
+        <div className="mt-6 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 text-sm text-white/40 sm:flex-row">
           <p>© {new Date().getFullYear()} منصة {site.nameAr}. جميع الحقوق محفوظة.</p>
           <p>صُنع بشغف في المملكة العربية السعودية 🇸🇦</p>
         </div>
